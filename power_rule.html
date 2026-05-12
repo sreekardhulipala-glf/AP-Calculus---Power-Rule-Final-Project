@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Power Rule — AP Calculus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0e0d;
+  --paper:#faf9f6;
+  --paper2:#f0ede7;
+  --paper3:#e6e1d8;
+  --accent:#c8451a;
+  --accent-light:#fdf0eb;
+  --accent2:#1a5f7a;
+  --accent2-light:#e8f4f8;
+  --green:#1a6b3c;
+  --green-light:#e8f5ee;
+  --red:#b91c1c;
+  --red-light:#fef2f2;
+  --muted:#6b6560;
+  --border:#ddd8d0;
+  --radius:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:16px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(250,249,246,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(250,249,246,.04) 1px,transparent 1px);background-size:60px 60px}
+.hero-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;border:1px solid var(--accent);display:inline-block;padding:.35rem .9rem;border-radius:999px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,8rem);font-weight:900;line-height:.95;letter-spacing:-.02em;margin-bottom:1.5rem}
+.hero h1 em{color:var(--accent);font-style:italic}
+.hero-formula{font-size:clamp(1.1rem,3vw,1.8rem);opacity:.7;margin-bottom:2rem;font-family:'DM Mono',monospace}
+.hero-sub{font-size:1.05rem;opacity:.6;max-width:480px;margin-bottom:.75rem}
+.hero-obj{font-size:.88rem;opacity:.45;max-width:520px;margin-bottom:2rem;font-style:italic}
+.hero-byline{font-size:.8rem;opacity:.35;font-family:'DM Mono',monospace;letter-spacing:.06em;margin-bottom:2.5rem}
+.scroll-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;padding:.75rem 1.75rem;border-radius:999px;font-weight:500;font-size:.95rem;transition:transform .15s,background .15s}
+.scroll-cta:hover{transform:translateY(-2px);background:#b53c16}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.7rem 2rem;display:flex;gap:.2rem;justify-content:center;flex-wrap:wrap}
+nav a{font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:none;padding:.4rem .85rem;border-radius:999px;transition:background .12s,color .12s;white-space:nowrap}
+nav a:hover{background:var(--paper2);color:var(--ink)}
+nav a.active{background:var(--ink);color:var(--paper)}
+
+/* SECTIONS */
+section{max-width:860px;margin:0 auto;padding:5rem 2rem;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+.section-label{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+h2.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.1;margin-bottom:1.75rem}
+h3.sub-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;margin:2.25rem 0 .75rem}
+p{margin-bottom:1rem}
+
+/* FORMULA CARD */
+.formula-card{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:2.5rem;text-align:center;margin:2rem 0;position:relative;overflow:hidden}
+.formula-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(200,69,26,.15),transparent 60%);pointer-events:none}
+.formula-card .formula-label{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;opacity:.4;margin-top:1rem}
+
+/* CONCEPT GRID */
+.concept-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.5rem 0}
+.concept-card{background:var(--paper2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem}
+.concept-card .cc-label{font-size:.72rem;font-family:'DM Mono',monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+.concept-card .cc-note{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+
+/* WORKED EXAMPLES */
+.example-block{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:1.5rem 0}
+.example-header{background:var(--ink);color:var(--paper);padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.example-num{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.15em;opacity:.45;text-transform:uppercase;flex-shrink:0}
+.example-question{font-weight:500;font-size:1rem}
+.steps-container{padding:0 1.5rem}
+.step{display:grid;grid-template-columns:2rem 1fr;gap:.75rem;align-items:start;padding:1rem 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{width:2rem;height:2rem;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:.8rem;font-weight:500;flex-shrink:0;margin-top:.1rem}
+.step-reason{font-size:.84rem;color:var(--muted);margin-top:.25rem}
+.step-math{margin-top:.3rem}
+.reveal-btn{display:block;width:100%;padding:1rem;background:var(--paper2);border:none;border-top:1px solid var(--border);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;color:var(--muted);cursor:pointer;text-align:center;transition:background .12s,color .12s}
+.reveal-btn:hover{background:var(--paper3);color:var(--ink)}
+.steps-hidden{display:none}
+
+/* PROOF */
+.proof-block{background:var(--accent2-light);border-left:4px solid var(--accent2);border-radius:0 var(--radius) var(--radius) 0;padding:1.5rem;margin:1.5rem 0}
+.proof-block .proof-label{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);margin-bottom:.75rem}
+.proof-step{display:flex;align-items:baseline;gap:.75rem;margin:.6rem 0;font-size:.95rem}
+.proof-step .ps-num{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--accent2);min-width:1.5rem}
+
+/* INTERACTIVE */
+.interactive-wrap{background:var(--paper2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin:1.5rem 0}
+.slider-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.slider-row label{font-size:.85rem;font-family:'DM Mono',monospace;color:var(--muted);min-width:90px}
+.slider-row input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.slider-val{font-family:'DM Mono',monospace;font-size:.95rem;font-weight:500;min-width:2.5rem;text-align:right;color:var(--ink)}
+#live-result{background:var(--ink);color:var(--paper);border-radius:10px;padding:1.25rem 1.5rem;text-align:center;margin:1rem 0;font-size:1.1rem;min-height:3.5rem;display:flex;align-items:center;justify-content:center}
+canvas#graphCanvas{width:100%;height:280px;border-radius:8px;background:#fff;border:1px solid var(--border);display:block;margin-top:1rem}
+
+/* EDGE CASES */
+.edge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.5rem 0}
+.edge-card{background:var(--accent-light);border:1px solid #f0c9b8;border-radius:var(--radius);padding:1.25rem}
+.edge-card .e-case{font-size:.72rem;color:var(--accent);font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.edge-card .e-why{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+
+/* TABLE */
+table.ext-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+table.ext-table th{background:var(--ink);color:var(--paper);padding:.65rem 1rem;text-align:left;font-weight:500}
+table.ext-table td{padding:.6rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+table.ext-table tr:last-child td{border-bottom:none}
+table.ext-table tr:nth-child(even) td{background:var(--paper2)}
+
+/* PRACTICE */
+.quiz-card{border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin:1rem 0;transition:border-color .2s,background .2s}
+.quiz-card.correct{border-color:var(--green);background:var(--green-light)}
+.quiz-card.wrong{border-color:var(--red);background:var(--red-light)}
+.quiz-q{font-size:1rem;font-weight:500;margin-bottom:1rem}
+.quiz-input-row{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.quiz-hint{font-size:.78rem;color:var(--muted);margin-bottom:.75rem;font-style:italic}
+.quiz-input{font-family:'DM Mono',monospace;font-size:1rem;padding:.6rem 1rem;border:1.5px solid var(--border);border-radius:8px;background:var(--paper);color:var(--ink);outline:none;width:230px;transition:border-color .15s}
+.quiz-input:focus{border-color:var(--accent)}
+.check-btn{padding:.6rem 1.25rem;background:var(--ink);color:var(--paper);border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.9rem;cursor:pointer;transition:background .12s;flex-shrink:0}
+.check-btn:hover{background:#2a2926}
+.quiz-feedback{margin-top:.75rem;font-size:.9rem;padding:.65rem 1rem;border-radius:8px;display:none;line-height:1.5}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct-fb{background:var(--green-light);color:var(--green);border:1px solid #bbddcc}
+.quiz-feedback.wrong-fb{background:var(--red-light);color:var(--red);border:1px solid #f5c1c1}
+
+/* SCORE */
+.score-bar{background:var(--paper2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;margin:1.5rem 0}
+.score-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--accent)}
+.score-label{font-size:.88rem;color:var(--muted);margin-top:.25rem}
+.progress-dots{display:flex;gap:.4rem;justify-content:center;margin-top:.75rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:background .2s}
+.dot.done{background:var(--green)}
+.dot.miss{background:var(--red)}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(250,249,246,.55);text-align:center;padding:3rem 2rem;font-size:.82rem;font-family:'DM Mono',monospace;letter-spacing:.04em}
+footer strong{color:var(--paper)}
+
+.hint{font-size:.82rem;color:var(--muted);font-style:italic}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.5rem 0}
+code.inline{background:var(--paper2);padding:.1rem .45rem;border-radius:4px;font-family:'DM Mono',monospace;font-size:.88rem}
+
+@media(max-width:600px){
+  section{padding:3.5rem 1.25rem}
+  .hero{padding:2.5rem 1.5rem}
+  .hero h1{font-size:3rem}
+  nav{padding:.5rem 1rem}
+  nav a{font-size:.76rem;padding:.35rem .65rem}
+  .formula-card{padding:1.5rem}
+  .example-header{padding:.85rem 1.25rem}
+  .steps-container{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center">
+    <div class="hero-tag">AP Calculus AB · Differentiation</div>
+    <h1>The <em>Power</em><br>Rule</h1>
+    <p class="hero-formula">\(\dfrac{d}{dx}\!\left[x^n\right] = nx^{n-1}\)</p>
+    <p class="hero-sub">The most-used rule in all of differential calculus.</p>
+    <p class="hero-obj">Learning objective: After using this, you should be able to apply the Power Rule to differentiate any power function — including polynomials, negative exponents, and fractional exponents — and explain why the rule works from the limit definition.</p>
+    <p class="hero-byline">Built by [Your Name] &nbsp;·&nbsp; AP Calculus AB Final Project</p>
+    <a href="#concept" class="scroll-cta">Start learning ↓</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════ NAV -->
+<nav id="mainNav">
+  <a href="#concept" class="nav-link">The Rule</a>
+  <a href="#proof" class="nav-link">Why It Works</a>
+  <a href="#examples" class="nav-link">Examples</a>
+  <a href="#extensions" class="nav-link">Extensions</a>
+  <a href="#interactive" class="nav-link">Explore</a>
+  <a href="#practice" class="nav-link">Practice</a>
+</nav>
+
+<!-- ══════════════════════════════════════════ CONCEPT -->
+<section id="concept">
+  <p class="section-label">01 · The Rule</p>
+  <h2 class="section-title">What is the Power Rule?</h2>
+
+  <p>A <strong>derivative</strong> tells you the instantaneous rate of change of a function — in other words, its slope at any given point. The Power Rule gives you a fast, mechanical way to compute derivatives of functions of the form \(x^n\).</p>
+
+  <div class="formula-card">
+    <div class="formula-label" style="margin-bottom:.75rem">The Power Rule</div>
+    \[\frac{d}{dx}\!\left[x^n\right] = nx^{n-1}\]
+    <div class="formula-label" style="margin-top:.9rem">where \(n\) is any real-number constant</div>
+  </div>
+
+  <p>In plain English: <strong>bring the exponent down as a coefficient, then decrease the exponent by 1.</strong> Two steps, every time.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="cc-label">Step 1 — Multiply</div>
+      <p>The exponent \(n\) drops in front as a coefficient.</p>
+      <div class="cc-note">Example: \(x^5 \to 5 \cdot x^{?}\)</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-label">Step 2 — Reduce exponent</div>
+      <p>Subtract 1 from the exponent: \(n \to n-1\)</p>
+      <div class="cc-note">Example: \(5 \cdot x^{5-1} = 5x^4\)</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">With the Constant Multiple and Sum Rules</h3>
+  <p>In practice the Power Rule is used alongside two other rules that let you handle entire polynomials:</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="cc-label">Constant Multiple Rule</div>
+      \[\frac{d}{dx}\!\left[c\cdot f(x)\right] = c\cdot f'(x)\]
+      <div class="cc-note">Pull the constant coefficient straight through the derivative.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-label">Sum / Difference Rule</div>
+      \[\frac{d}{dx}\!\left[f \pm g\right] = f' \pm g'\]
+      <div class="cc-note">Differentiate each term separately and combine.</div>
+    </div>
+  </div>
+
+  <p>Together these three rules mean: <em>to differentiate any polynomial, hit each term with the Power Rule one at a time.</em></p>
+
+  <h3 class="sub-title">Works for all real exponents</h3>
+  <p>One of the rule's great strengths is how broadly it applies:</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="cc-label">Positive integers</div>
+      \[\tfrac{d}{dx}[x^3] = 3x^2\]
+      <div class="cc-note">The standard case.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-label">Negative exponents</div>
+      \[\tfrac{d}{dx}[x^{-2}] = -2x^{-3}\]
+      <div class="cc-note">Same rule — keep the sign.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-label">Fractions (roots)</div>
+      \[\tfrac{d}{dx}[x^{1/2}] = \tfrac{1}{2}x^{-1/2}\]
+      <div class="cc-note">Rewrite \(\sqrt{x}=x^{1/2}\) first.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-label">Any real number</div>
+      \[\tfrac{d}{dx}[x^{\pi}] = \pi x^{\pi-1}\]
+      <div class="cc-note">\(n\) can even be irrational.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ PROOF -->
+<section id="proof">
+  <p class="section-label">02 · Why It Works</p>
+  <h2 class="section-title">Deriving the rule from scratch</h2>
+
+  <p>The Power Rule isn't arbitrary — it falls directly out of the limit definition of the derivative. Here is the proof for any positive integer \(n\). (The same result holds for all real \(n\) via additional arguments, but this proof captures the essential idea.)</p>
+
+  <div class="proof-block">
+    <div class="proof-label">Proof via the limit definition</div>
+    <div class="proof-step"><span class="ps-num">1.</span><span>Recall the definition of the derivative: \[f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}\]</span></div>
+    <div class="proof-step"><span class="ps-num">2.</span><span>Set \(f(x)=x^n\): \[f'(x)=\lim_{h\to 0}\frac{(x+h)^n - x^n}{h}\]</span></div>
+    <div class="proof-step"><span class="ps-num">3.</span><span>Expand \((x+h)^n\) with the Binomial Theorem: \[(x+h)^n = x^n + nx^{n-1}h + \binom{n}{2}x^{n-2}h^2 + \cdots + h^n\]</span></div>
+    <div class="proof-step"><span class="ps-num">4.</span><span>Substitute and cancel \(x^n\): \[f'(x)=\lim_{h\to 0}\frac{nx^{n-1}h + \binom{n}{2}x^{n-2}h^2+\cdots+h^n}{h}\]</span></div>
+    <div class="proof-step"><span class="ps-num">5.</span><span>Factor \(h\) from the numerator and cancel with the \(h\) in the denominator: \[f'(x)=\lim_{h\to 0}\!\left(nx^{n-1}+\binom{n}{2}x^{n-2}h+\cdots+h^{n-1}\right)\]</span></div>
+    <div class="proof-step"><span class="ps-num">6.</span><span>As \(h\to 0\) every term containing \(h\) vanishes, leaving: \[\boxed{f'(x)=nx^{n-1}}\]</span></div>
+  </div>
+
+  <p class="hint">The key insight: dividing by \(h\) reduces every term's power of \(h\) by one. The first term (which had exactly one \(h\)) becomes a constant that survives the limit. Every other term still has at least one \(h\) remaining, so it goes to zero.</p>
+</section>
+
+<!-- ══════════════════════════════════════════ EXAMPLES -->
+<section id="examples">
+  <p class="section-label">03 · Worked Examples</p>
+  <h2 class="section-title">Step-by-step solutions</h2>
+  <p>Click <strong>Show steps</strong> to walk through each solution.</p>
+
+  <!-- EXAMPLE 1 -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-num">Example 01</span>
+      <span class="example-question">Differentiate \(f(x)=4x^3-7x^2+2x-9\)</span>
+    </div>
+    <button class="reveal-btn" onclick="toggleSteps(this)">Show steps ↓</button>
+    <div class="steps-hidden steps-container">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div>Identify each term and its exponent.</div>
+          <div class="step-reason">\(4x^3\!:\;n=3\), \(-7x^2\!:\;n=2\), \(2x\!:\;n=1\), \(-9\!:\;n=0\) (constant).</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div>Apply the Power Rule to \(4x^3\).</div>
+          <div class="step-math">\(\dfrac{d}{dx}[4x^3]=4\cdot 3x^{3-1}=12x^2\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div>Apply the Power Rule to \(-7x^2\).</div>
+          <div class="step-math">\(\dfrac{d}{dx}[-7x^2]=-7\cdot 2x^{2-1}=-14x\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <div>Apply the Power Rule to \(2x=2x^1\).</div>
+          <div class="step-math">\(\dfrac{d}{dx}[2x]=2\cdot 1\cdot x^{0}=2\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <div>The derivative of any constant is zero.</div>
+          <div class="step-math">\(\dfrac{d}{dx}[-9]=0\)</div>
+          <div class="step-reason">A constant has no rate of change — its graph is flat, so its slope is always 0.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div>
+          <div>Combine all terms using the Sum Rule.</div>
+          <div class="step-math">\(f'(x)=12x^2-14x+2\)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMPLE 2 -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-num">Example 02</span>
+      <span class="example-question">Differentiate \(g(x)=\dfrac{5}{x^3}+\sqrt{x}\)</span>
+    </div>
+    <button class="reveal-btn" onclick="toggleSteps(this)">Show steps ↓</button>
+    <div class="steps-hidden steps-container">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div>Rewrite all terms using exponent notation. The Power Rule requires this form.</div>
+          <div class="step-math">\(g(x)=5x^{-3}+x^{1/2}\)</div>
+          <div class="step-reason">\(\frac{a}{x^n}=ax^{-n}\) and \(\sqrt{x}=x^{1/2}\).</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div>Differentiate \(5x^{-3}\): bring down \(-3\), reduce exponent.</div>
+          <div class="step-math">\(\dfrac{d}{dx}[5x^{-3}]=5\cdot(-3)x^{-4}=-15x^{-4}\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div>Differentiate \(x^{1/2}\): bring down \(\tfrac{1}{2}\), reduce exponent.</div>
+          <div class="step-math">\(\dfrac{d}{dx}[x^{1/2}]=\tfrac{1}{2}x^{1/2-1}=\tfrac{1}{2}x^{-1/2}\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <div>Combine and optionally rewrite with positive exponents / root notation.</div>
+          <div class="step-math">\(g'(x)=-15x^{-4}+\tfrac{1}{2}x^{-1/2}=-\dfrac{15}{x^4}+\dfrac{1}{2\sqrt{x}}\)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMPLE 3 -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-num">Example 03</span>
+      <span class="example-question">Find the tangent-line equation to \(y=x^3-2x\) at \(x=2\)</span>
+    </div>
+    <button class="reveal-btn" onclick="toggleSteps(this)">Show steps ↓</button>
+    <div class="steps-hidden steps-container">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div>Find the derivative (slope function).</div>
+          <div class="step-math">\(y'=3x^2-2\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div>Evaluate \(y'\) at \(x=2\) to get the slope of the tangent line.</div>
+          <div class="step-math">\(m=y'(2)=3(4)-2=12-2=10\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div>Find the \(y\)-coordinate at \(x=2\) (the point of tangency).</div>
+          <div class="step-math">\(y(2)=(2)^3-2(2)=8-4=4 \quad\Rightarrow\quad\text{point }(2,4)\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <div>Use point-slope form \(y-y_1=m(x-x_1)\).</div>
+          <div class="step-math">\(y-4=10(x-2)\implies y=10x-16\)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMPLE 4 -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-num">Example 04</span>
+      <span class="example-question">Differentiate \(h(x)=\dfrac{x^4-3x^2+1}{x}\)</span>
+    </div>
+    <button class="reveal-btn" onclick="toggleSteps(this)">Show steps ↓</button>
+    <div class="steps-hidden steps-container">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div>The Power Rule does not apply directly to a fraction. First simplify algebraically by dividing each numerator term by \(x\).</div>
+          <div class="step-math">\(h(x)=\frac{x^4}{x}-\frac{3x^2}{x}+\frac{1}{x}=x^3-3x+x^{-1}\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div>Now apply the Power Rule to each term.</div>
+          <div class="step-math">\(h'(x)=3x^2-3+(-1)x^{-2}\)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div>Simplify and write with positive exponents.</div>
+          <div class="step-math">\(h'(x)=3x^2-3-\dfrac{1}{x^2}\)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ EXTENSIONS -->
+<section id="extensions">
+  <p class="section-label">04 · Extensions &amp; Edge Cases</p>
+  <h2 class="section-title">Special cases to know cold</h2>
+
+  <p>These come up constantly on exams. Understand each one from the rule itself, not from memory.</p>
+
+  <div class="edge-grid">
+    <div class="edge-card">
+      <div class="e-case">Constant \((n=0)\)</div>
+      \[\frac{d}{dx}[c]=0\]
+      <div class="e-why">Write \(c=cx^0\). Power Rule gives \(c\cdot 0\cdot x^{-1}=0\). Constants are flat lines — zero slope everywhere.</div>
+    </div>
+    <div class="edge-card">
+      <div class="e-case">Linear \((n=1)\)</div>
+      \[\frac{d}{dx}[x]=1\]
+      <div class="e-why">\(n=1\) gives \(1\cdot x^0=1\). The line \(y=x\) has constant slope 1 everywhere.</div>
+    </div>
+    <div class="edge-card">
+      <div class="e-case">Negative exponents</div>
+      \[\frac{d}{dx}\!\left[\frac{1}{x^n}\right]=-\frac{n}{x^{n+1}}\]
+      <div class="e-why">Rewrite \(\frac{1}{x^n}=x^{-n}\) first, then apply the rule normally.</div>
+    </div>
+    <div class="edge-card">
+      <div class="e-case">Square root</div>
+      \[\frac{d}{dx}[\sqrt{x}]=\frac{1}{2\sqrt{x}}\]
+      <div class="e-why">Rewrite \(\sqrt{x}=x^{1/2}\). Power Rule gives \(\frac{1}{2}x^{-1/2}=\frac{1}{2\sqrt{x}}\).</div>
+    </div>
+    <div class="edge-card">
+      <div class="e-case">General root \(\sqrt[k]{x}\)</div>
+      \[\frac{d}{dx}[x^{1/k}]=\frac{1}{k}x^{(1/k)-1}\]
+      <div class="e-why">Rewrite \(\sqrt[k]{x}=x^{1/k}\) and apply directly.</div>
+    </div>
+    <div class="edge-card">
+      <div class="e-case">What the rule does NOT cover</div>
+      <p style="font-size:.9rem">\(2^x,\; e^x,\; \sin x\)</p>
+      <div class="e-why">The Power Rule requires a constant exponent with a variable base. \(2^x\) has a constant base — exponential functions follow completely different rules.</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Quick reference</h3>
+  <table class="ext-table">
+    <thead><tr><th>Function</th><th>Rewrite as</th><th>Derivative</th></tr></thead>
+    <tbody>
+      <tr><td>\(x^5\)</td><td>\(x^5\)</td><td>\(5x^4\)</td></tr>
+      <tr><td>\(\dfrac{1}{x}\)</td><td>\(x^{-1}\)</td><td>\(-x^{-2}=-\dfrac{1}{x^2}\)</td></tr>
+      <tr><td>\(\dfrac{1}{x^4}\)</td><td>\(x^{-4}\)</td><td>\(-4x^{-5}=-\dfrac{4}{x^5}\)</td></tr>
+      <tr><td>\(\sqrt{x}\)</td><td>\(x^{1/2}\)</td><td>\(\dfrac{1}{2}x^{-1/2}=\dfrac{1}{2\sqrt{x}}\)</td></tr>
+      <tr><td>\(\sqrt[3]{x^2}\)</td><td>\(x^{2/3}\)</td><td>\(\dfrac{2}{3}x^{-1/3}\)</td></tr>
+      <tr><td>\(7\)</td><td>\(7x^0\)</td><td>\(0\)</td></tr>
+      <tr><td>\(x^\pi\)</td><td>\(x^\pi\)</td><td>\(\pi x^{\pi-1}\)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══════════════════════════════════════════ INTERACTIVE -->
+<section id="interactive">
+  <p class="section-label">05 · Interactive Explorer</p>
+  <h2 class="section-title">Build a function, watch it differentiate</h2>
+
+  <p>Adjust the sliders to build \(f(x)=ax^n\). The Power Rule result updates instantly, and both \(f\) and \(f'\) are graphed below. Try \(n=0\) to see a constant, or a negative \(n\) to see what happens to \(1/x^n\).</p>
+
+  <div class="interactive-wrap">
+    <div class="slider-row">
+      <label>Coefficient \(a\)</label>
+      <input type="range" id="sliderA" min="-5" max="5" step="0.5" value="1"/>
+      <span class="slider-val" id="valA">1</span>
+    </div>
+    <div class="slider-row">
+      <label>Exponent \(n\)</label>
+      <input type="range" id="sliderN" min="-4" max="5" step="0.5" value="2"/>
+      <span class="slider-val" id="valN">2</span>
+    </div>
+    <div id="live-result"><span id="live-katex">\(\frac{d}{dx}[x^2]=2x\)</span></div>
+    <canvas id="graphCanvas" width="800" height="280"></canvas>
+    <p class="hint" style="margin-top:.6rem">Solid blue = \(f(x)\). Dashed red = \(f'(x)\). Domain shown: \(x\in[-3,3]\).</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ PRACTICE -->
+<section id="practice">
+  <p class="section-label">06 · Practice Problems</p>
+  <h2 class="section-title">Test yourself</h2>
+
+  <p>Type your answer. Use standard notation: e.g. <code class="inline">12x^2</code> or <code class="inline">-3x^(-4)</code>. Hit <strong>Check</strong> or press Enter. If you're wrong, the correct answer and reasoning are shown.</p>
+
+  <div class="score-bar">
+    <div class="score-num" id="scoreNum">0 / 5</div>
+    <div class="score-label">correct answers</div>
+    <div class="progress-dots">
+      <div class="dot" id="dot0"></div>
+      <div class="dot" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+      <div class="dot" id="dot4"></div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-card" id="qcard0">
+    <div class="quiz-q">1. Find \(f'(x)\) if \(f(x)=x^6\)</div>
+    <div class="quiz-input-row">
+      <span style="font-family:'DM Mono',monospace;font-size:.9rem;color:var(--muted)">\(f'(x)=\)</span>
+      <input class="quiz-input" id="q0" placeholder="e.g. 6x^5" autocomplete="off"/>
+      <button class="check-btn" onclick="checkAnswer(0)">Check</button>
+    </div>
+    <div class="quiz-feedback" id="fb0"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-card" id="qcard1">
+    <div class="quiz-q">2. Differentiate \(g(x)=3x^4-5x^2+7\)</div>
+    <div class="quiz-input-row">
+      <span style="font-family:'DM Mono',monospace;font-size:.9rem;color:var(--muted)">\(g'(x)=\)</span>
+      <input class="quiz-input" id="q1" placeholder="e.g. 12x^3 - 10x" autocomplete="off"/>
+      <button class="check-btn" onclick="checkAnswer(1)">Check</button>
+    </div>
+    <div class="quiz-feedback" id="fb1"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-card" id="qcard2">
+    <div class="quiz-q">3. Find \(\dfrac{d}{dx}\!\left[\dfrac{1}{x^3}\right]\)</div>
+    <div class="quiz-hint">Hint: rewrite as \(x^{-3}\) first.</div>
+    <div class="quiz-input-row">
+      <span style="font-family:'DM Mono',monospace;font-size:.9rem;color:var(--muted)">\(=\)</span>
+      <input class="quiz-input" id="q2" placeholder="e.g. -3x^(-4)" autocomplete="off"/>
+      <button class="check-btn" onclick="checkAnswer(2)">Check</button>
+    </div>
+    <div class="quiz-feedback" id="fb2"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-card" id="qcard3">
+    <div class="quiz-q">4. Find \(h'(x)\) if \(h(x)=4\sqrt{x}\)</div>
+    <div class="quiz-hint">Hint: rewrite \(\sqrt{x}=x^{1/2}\).</div>
+    <div class="quiz-input-row">
+      <span style="font-family:'DM Mono',monospace;font-size:.9rem;color:var(--muted)">\(h'(x)=\)</span>
+      <input class="quiz-input" id="q3" placeholder="e.g. 2x^(-1/2)" autocomplete="off"/>
+      <button class="check-btn" onclick="checkAnswer(3)">Check</button>
+    </div>
+    <div class="quiz-feedback" id="fb3"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-card" id="qcard4">
+    <div class="quiz-q">5. A particle's position (in meters) is \(s(t)=t^4-8t^2\). What is its velocity (in m/s) at \(t=3\)?</div>
+    <div class="quiz-hint">Velocity \(=s'(t)\). Differentiate, then evaluate at \(t=3\).</div>
+    <div class="quiz-input-row">
+      <span style="font-family:'DM Mono',monospace;font-size:.9rem;color:var(--muted)">\(v(3)=\)</span>
+      <input class="quiz-input" id="q4" placeholder="A number" style="width:130px" autocomplete="off"/>
+      <button class="check-btn" onclick="checkAnswer(4)">Check</button>
+    </div>
+    <div class="quiz-feedback" id="fb4"></div>
+  </div>
+
+</section>
+
+<footer>
+  <strong>The Power Rule</strong> &nbsp;·&nbsp; AP Calculus AB Final Project<br>
+  <span style="display:block;margin-top:.4rem">Built with AI assistance &nbsp;·&nbsp; All mathematics independently verified</span>
+</footer>
+
+<script>
+// ── STEP REVEAL ──
+function toggleSteps(btn) {
+  const hidden = btn.nextElementSibling;
+  const open = hidden.style.display === 'block';
+  hidden.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? 'Show steps ↓' : 'Hide steps ↑';
+  if (!open && window.renderMathInElement) {
+    setTimeout(() => renderMathInElement(hidden), 30);
+  }
+}
+
+// ── INTERACTIVE GRAPH ──
+const sliderA = document.getElementById('sliderA');
+const sliderN = document.getElementById('sliderN');
+const valA    = document.getElementById('valA');
+const valN    = document.getElementById('valN');
+const liveEl  = document.getElementById('live-katex');
+const canvas  = document.getElementById('graphCanvas');
+const ctx     = canvas.getContext('2d');
+
+function fmtCoeff(v) {
+  if (v === Math.round(v)) return String(v);
+  return v.toFixed(2).replace(/\.?0+$/, '');
+}
+function fmtExp(v) {
+  if (v === Math.round(v)) return String(v);
+  // represent halves as fractions
+  if (Math.abs(v * 2 - Math.round(v * 2)) < 0.001) {
+    const num = Math.round(v * 2);
+    return `{${num}/2}`;
+  }
+  return `{${v.toFixed(2)}}`;
+}
+
+function buildDisplay(a, n) {
+  const an = a * n;
+  const ne = n - 1;
+
+  // Build f(x) string
+  let fx;
+  if (n === 0) fx = fmtCoeff(a);
+  else if (n === 1) fx = (a === 1 ? '' : a === -1 ? '-' : fmtCoeff(a)) + 'x';
+  else fx = (a === 1 ? '' : a === -1 ? '-' : fmtCoeff(a)) + 'x^' + fmtExp(n);
+
+  // Build f'(x) string
+  let fpx;
+  if (n === 0) {
+    fpx = '0';
+  } else if (ne === 0) {
+    fpx = fmtCoeff(an);
+  } else if (ne === 1) {
+    fpx = (an === 1 ? '' : an === -1 ? '-' : fmtCoeff(an)) + 'x';
+  } else {
+    fpx = (an === 1 ? '' : an === -1 ? '-' : fmtCoeff(an)) + 'x^' + fmtExp(ne);
+  }
+  return { fx, fpx };
+}
+
+function updateInteractive() {
+  const a = parseFloat(sliderA.value);
+  const n = parseFloat(sliderN.value);
+  valA.textContent = a;
+  valN.textContent = n;
+
+  const { fx, fpx } = buildDisplay(a, n);
+  liveEl.innerHTML = `\\(\\dfrac{d}{dx}\\!\\left[${fx}\\right]=${fpx}\\)`;
+  if (window.renderMathInElement) renderMathInElement(document.getElementById('live-result'));
+
+  drawGraph(a, n);
+}
+
+function drawGraph(a, n) {
+  const dpr = window.devicePixelRatio || 1;
+  const cssW = canvas.offsetWidth;
+  const cssH = 280;
+  canvas.width  = cssW * dpr;
+  canvas.height = cssH * dpr;
+  ctx.scale(dpr, dpr);
+
+  const W = cssW, H = cssH;
+  const xMin = -3, xMax = 3, yMin = -10, yMax = 10;
+
+  const toX = x => (x - xMin) / (xMax - xMin) * W;
+  const toY = y => { const c = Math.max(yMin, Math.min(yMax, y)); return (1 - (c - yMin) / (yMax - yMin)) * H; };
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid lines
+  ctx.strokeStyle = '#ece8e2'; ctx.lineWidth = 1;
+  for (let gx = xMin; gx <= xMax; gx++) {
+    ctx.beginPath(); ctx.moveTo(toX(gx), 0); ctx.lineTo(toX(gx), H); ctx.stroke();
+  }
+  for (let gy = yMin; gy <= yMax; gy += 2) {
+    ctx.beginPath(); ctx.moveTo(0, toY(gy)); ctx.lineTo(W, toY(gy)); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = '#b0a898'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+
+  // Axis labels
+  ctx.fillStyle = '#999087'; ctx.font = '11px DM Mono, monospace'; ctx.textAlign = 'center';
+  for (let gx = xMin; gx <= xMax; gx++) {
+    if (gx !== 0) ctx.fillText(gx, toX(gx), toY(0) + 14);
+  }
+
+  const steps = 600;
+  const dxStep = (xMax - xMin) / steps;
+
+  // f(x) — solid blue
+  ctx.strokeStyle = '#1a5f7a'; ctx.lineWidth = 2.5; ctx.setLineDash([]);
+  ctx.beginPath();
+  let pen = false;
+  for (let i = 0; i <= steps; i++) {
+    const x = xMin + i * dxStep;
+    if (n !== Math.round(n) && x < 0) { pen = false; continue; }
+    const xsafe = Math.abs(x) < 1e-9 ? 1e-9 : x;
+    const y = a * Math.pow(xsafe, n);
+    if (!isFinite(y)) { pen = false; continue; }
+    if (!pen) { ctx.moveTo(toX(x), toY(y)); pen = true; } else ctx.lineTo(toX(x), toY(y));
+  }
+  ctx.stroke();
+
+  // f'(x) — dashed red
+  const coeff = a * n, ne = n - 1;
+  ctx.strokeStyle = '#c8451a'; ctx.lineWidth = 2.5; ctx.setLineDash([8, 4]);
+  ctx.beginPath(); pen = false;
+  for (let i = 0; i <= steps; i++) {
+    const x = xMin + i * dxStep;
+    if (ne !== Math.round(ne) && x < 0) { pen = false; continue; }
+    const xsafe = Math.abs(x) < 1e-9 ? 1e-9 : x;
+    const y = (n === 0) ? 0 : coeff * Math.pow(xsafe, ne);
+    if (!isFinite(y)) { pen = false; continue; }
+    if (!pen) { ctx.moveTo(toX(x), toY(y)); pen = true; } else ctx.lineTo(toX(x), toY(y));
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Legend
+  ctx.font = '12px DM Sans, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#1a5f7a';
+  ctx.fillRect(14, 14, 22, 3);
+  ctx.fillText('f (x)', 42, 19);
+  ctx.fillStyle = '#c8451a';
+  ctx.fillRect(14, 30, 22, 3);
+  ctx.fillText("f ′(x)", 42, 35);
+}
+
+sliderA.addEventListener('input', updateInteractive);
+sliderN.addEventListener('input', updateInteractive);
+window.addEventListener('resize', () => drawGraph(parseFloat(sliderA.value), parseFloat(sliderN.value)));
+// Defer until KaTeX ready
+window.addEventListener('load', () => setTimeout(updateInteractive, 200));
+setTimeout(updateInteractive, 400);
+
+// ── PRACTICE QUIZ ──
+const answers = [
+  {
+    accepted: s => normalize(s) === normalize('6x^5'),
+    solution: 'Power Rule: bring down 6, subtract 1 → \\(f\'(x)=6x^5\\).'
+  },
+  {
+    accepted: s => normalize(s) === normalize('12x^3-10x'),
+    solution: 'Term by term: \\(\\frac{d}{dx}[3x^4]=12x^3\\), \\(\\frac{d}{dx}[-5x^2]=-10x\\), \\(\\frac{d}{dx}[7]=0\\). Answer: \\(g\'(x)=12x^3-10x\\).'
+  },
+  {
+    accepted: s => {
+      const n = normalize(s);
+      return n === normalize('-3x^(-4)') || n === normalize('-3x^{-4}') || n === '-3/x^4';
+    },
+    solution: 'Rewrite: \\(x^{-3}\\). Power Rule: \\((-3)x^{-4}\\). Answer: \\(-3x^{-4}\\) or \\(-\\frac{3}{x^4}\\).'
+  },
+  {
+    accepted: s => {
+      const n = normalize(s);
+      return n === normalize('2x^(-1/2)') || n === normalize('2x^{-1/2}') || n === '2/sqrt(x)' || n === normalize('2*(1/2)*x^(-1/2)');
+    },
+    solution: 'Rewrite \\(4\\sqrt{x}=4x^{1/2}\\). Power Rule: \\(4\\cdot\\frac{1}{2}x^{-1/2}=2x^{-1/2}=\\frac{2}{\\sqrt{x}}\\).'
+  },
+  {
+    accepted: s => parseFloat(s.replace(/[^0-9.-]/g,'')) === 60,
+    solution: '\\(s\'(t)=4t^3-16t\\). At \\(t=3\\): \\(4(27)-16(3)=108-48=60\\) m/s.'
+  },
+];
+
+function normalize(s) {
+  return s.trim()
+    .replace(/\s+/g,'')
+    .replace(/\*/g,'')
+    .replace(/\^{([^}]+)}/g,'^($1)')
+    .replace(/\\[a-z]+/g,'')
+    .toLowerCase();
+}
+
+let score = 0;
+const done = [false,false,false,false,false];
+
+function checkAnswer(i) {
+  if (done[i]) return;
+  const input = document.getElementById('q'+i).value;
+  const fb    = document.getElementById('fb'+i);
+  const card  = document.getElementById('qcard'+i);
+  const ok    = answers[i].accepted(input);
+
+  card.classList.add(ok ? 'correct' : 'wrong');
+  fb.className = 'quiz-feedback show ' + (ok ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = (ok ? '✓ Correct! ' : '✗ Not quite. ') + answers[i].solution;
+
+  if (ok && !done[i]) {
+    score++;
+    document.getElementById('scoreNum').textContent = score + ' / 5';
+    document.getElementById('dot'+i).classList.add('done');
+  } else if (!ok) {
+    document.getElementById('dot'+i).classList.add('miss');
+  }
+  done[i] = true;
+  if (window.renderMathInElement) renderMathInElement(fb);
+}
+
+document.querySelectorAll('.quiz-input').forEach((inp,i) => {
+  inp.addEventListener('keydown', e => { if (e.key==='Enter') checkAnswer(i); });
+});
+
+// ── NAV ACTIVE STATE ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, {threshold: 0.4});
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
